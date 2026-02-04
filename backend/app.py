@@ -18,3 +18,22 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# --- Constants ---
+MIN_OUTPUT_BYTES = 1024 * 100   # 100 KB floor — refuse to go below this
+MAX_UPLOAD_BYTES = 1024 * 1024 * 300  # 300 MB ceiling
+
+SUPPORTED_TYPES = {
+    "image/jpeg": "jpeg",
+    "image/png": "png",
+    "application/pdf": "pdf",
+    "image/svg+xml": "svg",
+}
+
+EXTENSION_MAP = {
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "png": "image/png",
+    "pdf": "application/pdf",
+    "svg": "image/svg+xml",
+}
