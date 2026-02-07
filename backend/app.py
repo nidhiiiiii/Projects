@@ -37,3 +37,18 @@ EXTENSION_MAP = {
     "pdf": "application/pdf",
     "svg": "image/svg+xml",
 }
+
+
+def _detect_mime(filename: str, provided_type: str) -> str:
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    return EXTENSION_MAP.get(ext, provided_type)
+
+
+def _format_bytes(n: int) -> str:
+    if n < 1024:
+        return f"{n} B"
+    elif n < 1024 ** 2:
+        return f"{n / 1024:.1f} KB"
+    else:
+        return f"{n / (1024 ** 2):.2f} MB"
+
