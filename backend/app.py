@@ -52,3 +52,19 @@ def _format_bytes(n: int) -> str:
     else:
         return f"{n / (1024 ** 2):.2f} MB"
 
+
+# --- Endpoints ---
+
+@app.post("/api/estimate")
+async def estimate(
+    file: UploadFile = File(...),
+    percentage: int = Form(...),
+):
+   
+    if not (1 <= percentage <= 99):
+        raise HTTPException(400, "Percentage must be between 1 and 99.")
+
+    data = await file.read()
+    original = len(data)
+    estimated = int(original * percentage / 100)
+    estimated = max(estimated, MIN_OUTPUT_BYTES)
