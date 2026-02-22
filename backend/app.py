@@ -68,3 +68,18 @@ async def estimate(
     original = len(data)
     estimated = int(original * percentage / 100)
     estimated = max(estimated, MIN_OUTPUT_BYTES)
+
+    mime = _detect_mime(file.filename or "", file.content_type or "")
+    if mime not in SUPPORTED_TYPES:
+        raise HTTPException(415, f"Unsupported file type: {mime}")
+
+    return {
+        "original_bytes": original,
+        "original_human": _format_bytes(original),
+        "estimated_bytes": estimated,
+        "estimated_human": _format_bytes(estimated),
+        "percentage": percentage,
+        "file_type": SUPPORTED_TYPES[mime],
+        "min_floor_applied": estimated == MIN_OUTPUT_BYTES,
+    }
+
