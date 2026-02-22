@@ -83,3 +83,17 @@ async def estimate(
         "min_floor_applied": estimated == MIN_OUTPUT_BYTES,
     }
 
+
+@app.post("/api/reduce")
+async def reduce(
+    file: UploadFile = File(...),
+    percentage: int = Form(...),
+):
+    
+    if not (1 <= percentage <= 99):
+        raise HTTPException(400, "Percentage must be between 1 and 99.")
+
+    data = await file.read()
+
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, f"File too large. Maximum: {_format_bytes(MAX_UPLOAD_BYTES)}")
