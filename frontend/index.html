@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Size Reducer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- Compress icon -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="4 14 10 14 10 20"/>
+      <polyline points="20 10 14 10 14 4"/>
+      <line x1="14" y1="10" x2="21" y2="3"/>
+      <line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+    FileSquish
+  </div>
+  <button class="theme-toggle" id="themeToggle">☀️ Light</button>
+</header>
+
+<main>
+  <h1>Reduce File Size</h1>
+  <p class="subtitle">Compress JPEG, PNG, PDF &amp; SVG files — right in your browser.</p>
+
+  <!-- Upload Card -->
+  <div class="card">
+
+    <!-- Selected file info (shown after file is picked) -->
+    <div class="file-info" id="fileInfo">
+      <span class="file-icon" id="fileIcon">📄</span>
+      <div class="file-meta">
+        <div class="file-name" id="fileName">—</div>
+        <div class="file-size-orig" id="fileSizeOrig">—</div>
+      </div>
+      <button class="clear-btn" id="clearBtn" title="Remove file">✕</button>
+    </div>
+
+    <!-- Drop zone (hidden after file is picked) -->
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf,.svg" />
+      <div class="drop-icon">🗜️</div>
+      <div class="drop-title">Drop your file here</div>
+      <div class="drop-hint">or click to browse</div>
+      <div class="file-badges">
+        <span class="badge">JPEG</span>
+        <span class="badge">PNG</span>
+        <span class="badge">PDF</span>
+        <span class="badge">SVG</span>
+      </div>
+    </div>
+
+    <!-- Percentage controls -->
+    <div class="controls" id="controls" style="display:none">
+      <label class="section-label">Target Size</label>
+
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-pct="25">25%</button>
+        <button class="preset-btn active" data-pct="50">50%</button>
+        <button class="preset-btn" data-pct="75">75%</button>
+        <button class="preset-btn" data-pct="90">90%</button>
+      </div>
+
+      <div class="custom-input-row">
+        <input type="range" id="pctSlider" min="1" max="99" value="50" />
+        <input type="number" id="pctNumber" min="1" max="99" value="50" />
+        <span style="font-size:0.9rem;color:var(--text-muted)">%</span>
+      </div>
+    </div>
+
+    <!-- Live size preview -->
+    <div class="size-preview" id="sizePreview">
+      <div class="size-row">
+        <span class="size-label">Original Size</span>
+        <span class="size-value" id="origSizeVal">—</span>
+      </div>
+      <div class="size-arrow">↓ compress to <strong id="pctDisplay">50%</strong></div>
+      <div class="size-row">
+        <span class="size-label">Estimated Output</span>
+        <span class="size-value reduced" id="estSizeVal">—</span>
+      </div>
+      <div class="size-bar"><div class="size-bar-fill" id="sizeBarFill"></div></div>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Progress bar (shown during upload/processing) -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">Processing…</div>
+    </div>
+
+    <!-- Main action button -->
+    <button class="reduce-btn" id="reduceBtn" disabled>
+      Select a file to get started
+    </button>
+  </div>
+
+  <!-- Result card (appears after successful compression) -->
+  <div class="result-card" id="resultCard">
+    <div class="result-title">
+      <span>✅</span> File compressed successfully!
+    </div>
+    <div class="result-stats">
+      <div class="stat-box">
+        <div class="stat-value" id="statOriginal">—</div>
+        <div class="stat-label">Original</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statReduced">—</div>
+        <div class="stat-label">Reduced</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statSaved">—</div>
+        <div class="stat-label">Saved</div>
+      </div>
+    </div>
+    <a class="download-btn" id="downloadBtn" href="#" download>
+      ⬇ Download Reduced File
+    </a>
+  </div>
+</main>
+
+<footer>
+  FileSquish — all processing happens on your own server. No data sent to third parties.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
